@@ -1,0 +1,3 @@
+DELETE FROM warehouse.fact_invoice;
+INSERT INTO warehouse.dim_vendor(seller_name) SELECT DISTINCT payload->>'seller_name' FROM staging.invoices WHERE payload->>'validation_status'='auto_approved' ON CONFLICT DO NOTHING;
+INSERT INTO warehouse.fact_invoice SELECT i.filename,v.vendor_id,i.payload->>'invoice_number',(i.payload->>'invoice_date')::date,i.payload->>'client_name',(i.payload->>'net_amount')::numeric,(i.payload->>'tax_amount')::numeric,(i.payload->>'gross_amount')::numeric,r.payload->>'risk_level' FROM staging.invoices i JOIN warehouse.dim_vendor v ON v.seller_name=i.payload->>'seller_name' LEFT JOIN staging.risk r USING(filename) WHERE i.payload->>'validation_status'='auto_approved';

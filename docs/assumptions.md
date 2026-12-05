@@ -1,0 +1,2 @@
+# Assumptions
+US issue dates; common currency for aggregation; nonnegative invoices only; no credit notes. Rule approval is not payment authorization. OCR confidence is heuristic, not calibrated probability. Reference financial fields may represent net rather than gross or tax rate rather than amount; excluded from accuracy report until audited. PostgreSQL warehouse is a replaceable batch snapshot, not historical incremental storage.

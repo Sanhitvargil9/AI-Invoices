@@ -1,0 +1,12 @@
+pandas
+pytesseract
+Pillow
+python-dotenv
+psycopg2-binary
+streamlit
+plotly
+matplotlib
+seaborn
+jupyter
+openpyxl
+pytest

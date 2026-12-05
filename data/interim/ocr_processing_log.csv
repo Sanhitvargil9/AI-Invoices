@@ -1,0 +1,11 @@
+filename,status,word_count,character_count,processing_seconds,error
+batch1-0001.jpg,skipped_existing,212,1210,0.00044449997949413955,
+batch1-0002.jpg,skipped_existing,178,1034,0.00039850000757724047,
+batch1-0003.jpg,skipped_existing,140,848,0.0003892999957315624,
+batch1-0004.jpg,skipped_existing,168,1065,0.00042570001096464694,
+batch1-0005.jpg,skipped_existing,163,984,0.0004621999978553504,
+batch1-0006.jpg,skipped_existing,136,814,0.00037650001468136907,
+batch1-0007.jpg,skipped_existing,217,1243,0.0004030000127386302,
+batch1-0008.jpg,skipped_existing,153,934,0.0003853999951388687,
+batch1-0009.jpg,skipped_existing,98,611,0.0003580999909900129,
+batch1-0010.jpg,skipped_existing,108,670,0.000752799998736009,

@@ -1,0 +1,12 @@
+python -m pytest tests -v
+
+python .\code\run_pipeline.py --limit 15
+
+5. Launch the Streamlit dashboard
+python -m streamlit run dashboard/app.py
+
+
+sql -- 
+python .\code\load_to_postgres.py
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost -p 5432 -d ai_invoices
+SELECT * FROM warehouse.fact_invoice LIMIT 10;

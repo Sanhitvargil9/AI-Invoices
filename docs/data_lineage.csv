@@ -1,0 +1,7 @@
+source,transformation,target
+raw/images,OCR,interim/ocr_results
+interim/ocr_results,regex extraction,processed/extracted_invoices.csv
+processed/extracted_invoices.csv,business rules,processed/processed_invoices.csv
+raw/images + processed invoices,confidence matching,processed/risk_analysis.csv
+raw/annotations.csv + processed invoices,reference agreement,processed/evaluation_report.csv
+processed invoices + risk,transactional load,staging and warehouse

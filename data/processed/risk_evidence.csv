@@ -1,0 +1,71 @@
+filename,field,confidence,line,match_count
+batch1-0001.jpg,invoice_number,95.843727,Invoice no: 51109338,1
+batch1-0001.jpg,invoice_date,96.188759,Date of issue: 04/13/2013,1
+batch1-0001.jpg,seller_name,95.97644,"Andrews, Kirby and Valdez Becker Ltd",1
+batch1-0001.jpg,client_name,96.388489,"Andrews, Kirby and Valdez Becker Ltd",1
+batch1-0001.jpg,net_amount,94.642845,"10% 5 640,17 564,02 6 204,19",3
+batch1-0001.jpg,tax_amount,96.729721,"10% 5 640,17 564,02 6 204,19",5
+batch1-0001.jpg,gross_amount,95.749428,"Total $5 640,17 $ 564,02 $ 6 204,19",3
+batch1-0002.jpg,invoice_number,96.15995,Invoice no: 12847181,1
+batch1-0002.jpg,invoice_date,96.446434,03/03/2012,1
+batch1-0002.jpg,seller_name,96.012093,Fitzpatrick and Sons,1
+batch1-0002.jpg,client_name,95.834587,Duncan PLC,1
+batch1-0002.jpg,net_amount,94.743629,"$ 6 236,77",3
+batch1-0002.jpg,tax_amount,96.608643,"$ 623,68",3
+batch1-0002.jpg,gross_amount,96.314705,"$ 6 860,45",3
+batch1-0003.jpg,invoice_number,95.782318,Invoice no: 19471831,1
+batch1-0003.jpg,invoice_date,96.467941,04/09/2014,1
+batch1-0003.jpg,seller_name,95.732796,Palmer Ltd,1
+batch1-0003.jpg,client_name,95.935257,"Rios, Oneill and Rowe",1
+batch1-0003.jpg,net_amount,95.574341,"$ 40 677,81",3
+batch1-0003.jpg,tax_amount,91.712822,"4 067,78",3
+batch1-0003.jpg,gross_amount,86.001366,"$ 44 745,59",3
+batch1-0004.jpg,invoice_number,95.90889,Invoice no: 16273983,1
+batch1-0004.jpg,invoice_date,96.212128,04/01/2017,1
+batch1-0004.jpg,seller_name,96.574303,"Reyes, Holloway and Lee",1
+batch1-0004.jpg,client_name,96.050858,Castillo LLC,1
+batch1-0004.jpg,net_amount,96.731247,"$ 744,60",3
+batch1-0004.jpg,tax_amount,96.107635,"$ 74,46",3
+batch1-0004.jpg,gross_amount,96.124001,"$ 819,06",3
+batch1-0005.jpg,invoice_number,96.544601,Invoice no: 89969473,1
+batch1-0005.jpg,invoice_date,96.694199,10/29/2016,1
+batch1-0005.jpg,seller_name,91.938187,Johnson-Martin,1
+batch1-0005.jpg,client_name,95.362839,"Deleon, Davila and Allen",1
+batch1-0005.jpg,net_amount,96.695808,"725,37 72,54",5
+batch1-0005.jpg,tax_amount,96.564735,"725,37 72,54",3
+batch1-0005.jpg,gross_amount,96.550125,"$ 797,91",3
+batch1-0006.jpg,invoice_number,95.435265,Invoice no: 72128555,1
+batch1-0006.jpg,invoice_date,96.572723,12/25/2013,1
+batch1-0006.jpg,seller_name,96.517548,Obrien Group,1
+batch1-0006.jpg,client_name,92.563469,Duncan-Davis,1
+batch1-0006.jpg,net_amount,96.694641,"665,76 66,58",5
+batch1-0006.jpg,tax_amount,96.592583,"665,76 66,58",3
+batch1-0006.jpg,gross_amount,96.529053,"$ 732,34",3
+batch1-0007.jpg,invoice_number,95.699471,Invoice no: 11580833,1
+batch1-0007.jpg,invoice_date,96.480698,11/24/2019,1
+batch1-0007.jpg,seller_name,96.252045,"Wood, Simpson and Summers",1
+batch1-0007.jpg,client_name,96.36058,Tapia LLC,1
+batch1-0007.jpg,net_amount,88.864517,"4 671,23 467,12",5
+batch1-0007.jpg,tax_amount,96.788277,"$ 4 671,23 $ 467,12",3
+batch1-0007.jpg,gross_amount,88.387863,"$5 138,35",2
+batch1-0008.jpg,invoice_number,96.155411,Invoice no: 74589240,1
+batch1-0008.jpg,invoice_date,96.367813,12/08/2013,1
+batch1-0008.jpg,seller_name,92.142197,Hall-Boyd,1
+batch1-0008.jpg,client_name,95.854652,Haas and Sons,1
+batch1-0008.jpg,net_amount,55.238197,"11 794,44 1179,44",2
+batch1-0008.jpg,tax_amount,91.067871,"$11 794,44 $1179,44",2
+batch1-0008.jpg,gross_amount,93.65123,"$ 12 973,88",3
+batch1-0009.jpg,invoice_number,96.327545,Invoice no: 81978187,1
+batch1-0009.jpg,invoice_date,96.139565,01/17/2013,1
+batch1-0009.jpg,seller_name,92.083847,Padilla-Miller,1
+batch1-0009.jpg,client_name,95.38633,Johnson Ltd,1
+batch1-0009.jpg,net_amount,96.494621,"113,45 11,34",5
+batch1-0009.jpg,tax_amount,96.763687,"113,45 11,34",3
+batch1-0009.jpg,gross_amount,93.062996,"$ 124,79",3
+batch1-0010.jpg,invoice_number,95.787781,Invoice no: 99314100,1
+batch1-0010.jpg,invoice_date,96.335426,Date of issue: 06/25/2014,1
+batch1-0010.jpg,seller_name,96.185417,"Michael, Farrell and Lee",1
+batch1-0010.jpg,client_name,96.085594,"Collins, Barrett and Schroeder",1
+batch1-0010.jpg,net_amount,75.725433,"5 975,75 597,58",3
+batch1-0010.jpg,tax_amount,96.332207,"5 975,75 597,58",3
+batch1-0010.jpg,gross_amount,92.710999,"$ 6 573,33",3

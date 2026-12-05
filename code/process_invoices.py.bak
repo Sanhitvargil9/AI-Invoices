@@ -1,0 +1,15 @@
+import argparse,json
+import pandas as pd
+from config import OCR,PROCESSED
+from extraction import extract_invoice
+def run(limit=None, filenames=None):
+    files=sorted(OCR.glob('*.txt'))[:limit] if filenames is None else [OCR/(n+'.txt') for n in filenames]
+    if not files: raise RuntimeError('No OCR results')
+    rows=[]
+    for p in files:
+        try: r=extract_invoice(p.read_text(encoding='utf-8')); r['missing_fields']=json.dumps(r['missing_fields'])
+        except Exception as e: r=dict(extraction_status='failed',processing_error=str(e))
+        r['filename']=p.name.removesuffix('.txt'); rows.append(r)
+    df=pd.DataFrame(rows).reindex(columns=['filename','invoice_number','invoice_date','seller_name','client_name','net_amount','tax_amount','gross_amount','extraction_status','missing_fields','financial_extraction_method','processing_error']); df.to_csv(PROCESSED/'extracted_invoices.csv',index=False); print(df.extraction_status.value_counts()); return df
+if __name__=='__main__':
+    p=argparse.ArgumentParser(); p.add_argument('--limit',type=int); run(p.parse_args().limit)

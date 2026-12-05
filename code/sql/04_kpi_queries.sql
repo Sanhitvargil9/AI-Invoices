@@ -1,0 +1,2 @@
+CREATE OR REPLACE VIEW warehouse.monthly_kpis AS SELECT date_trunc('month',invoice_date)::date AS month,count(*) AS invoices,sum(net_amount) AS net,sum(tax_amount) AS tax,sum(gross_amount) AS gross FROM warehouse.fact_invoice GROUP BY 1;
+CREATE OR REPLACE VIEW warehouse.vendor_kpis AS SELECT v.seller_name,count(*) AS invoices,sum(f.gross_amount) AS gross,rank() OVER(ORDER BY sum(f.gross_amount) DESC) AS spend_rank FROM warehouse.fact_invoice f JOIN warehouse.dim_vendor v USING(vendor_id) GROUP BY v.seller_name;

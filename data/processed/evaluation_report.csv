@@ -1,0 +1,5 @@
+field,count,agreement_rate
+client_name,10,1.0
+invoice_date,10,1.0
+invoice_number,10,1.0
+seller_name,10,1.0

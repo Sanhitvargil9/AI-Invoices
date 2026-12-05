@@ -1,0 +1,54 @@
+Invoice no: 15288019
+
+Date of issue:
+
+Seller:
+
+Fernandez Ltd
+06398 Jensen Loaf
+Andrewton, AR 65741
+
+Tax Id: 983-71-0649
+IBAN: GB88DSHK83384951793426
+
+ITEMS
+No. Description Qty
+ils Easy No Tie Rubber Shoe Laces 1,00
+
+Colored Trainers Snickers Kids
++ Adults Shoelaces
+
+SUMMARY
+
+VAT [%]
+
+10%
+
+Total
+
+09/07/2014
+
+Client:
+
+Wilson-Wilson
+85455 Carter Estate
+Mooremouth, CT 29699
+
+Tax Id: 922-87-0964
+
+UM Net price Net worth VAT [%]
+each 195: 1/55 10%
+Net worth VAT
+1,55 0,16
+$ 1,55 $ 0,16
+
+Gross
+worth
+
+1,71
+
+Gross worth
+
+P71
+
+$1,71

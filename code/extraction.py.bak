@@ -1,0 +1,45 @@
+import re, argparse, json
+from decimal import Decimal, InvalidOperation
+from datetime import datetime
+from config import OCR
+AMOUNT=r'[-+]?\d+(?:[ ,.\u00a0]\d{3})*(?:[.,]\d{2})?'
+def normalize_amount(value):
+    if value is None or '%' in str(value): return None
+    s=re.sub(r'[$€£₹\s]','',str(value))
+    if ',' in s and '.' in s:
+        s=s.replace('.','').replace(',','.') if s.rfind(',')>s.rfind('.') else s.replace(',','')
+    elif ',' in s: s=s.replace(',','') if re.fullmatch(r'-?\d{1,3}(,\d{3})+',s) else s.replace(',','.')
+    try:
+        d=Decimal(s); return d if d.is_finite() else None
+    except InvalidOperation: return None
+def match(pattern,text):
+    m=re.search(pattern,text,re.I|re.M); return m.group(1).strip() if m else None
+def party(text,label):
+    lines=text.splitlines()
+    for i,line in enumerate(lines):
+        m=re.match(rf'^\s*(?:{label})\s*:\s*(.*)$',line,re.I)
+        if not m: continue
+        name=m.group(1).strip() or next((x.strip() for x in lines[i+1:i+4] if x.strip()),'')
+        if re.search(r'\b(seller|client|vendor|buyer|tax id|invoice)\s*:',name,re.I) or not re.search('[A-Za-z]',name): return None
+        return name
+    return None
+def extract_invoice(text):
+    text=text.replace('\r','').replace('\u00a0',' ')
+    number=match(r'invoice\s*(?:no\.?|number|#|nr\.?)\s*[:#]?\s*([A-Z0-9][A-Z0-9/-]*)',text)
+    raw=match(r'(?:date of issue|invoice date|date:)\s*:?\s*(\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4})',text); date=None
+    for fmt in ('%m/%d/%Y','%Y-%m-%d','%m-%d-%Y','%m.%d.%Y'):
+        try: date=datetime.strptime(raw or '',fmt).date().isoformat(); break
+        except ValueError: pass
+    parts=re.split(r'^\s*SUMMARY\s*:?\s*$',text,flags=re.I|re.M); summary=parts[-1]
+    labels=['subtotal|sub total|net worth|net amount','tax|vat|tax amount|total tax','total|grand total|gross worth|gross amount|amount due']
+    vals=[]
+    for label in labels:
+        found=re.findall(rf'^\s*(?:{label})\s*:?\s*[$€£₹]?\s*({AMOUNT})\s*$',summary,re.I|re.M); vals.append(normalize_amount(found[-1]) if found else None)
+    method='label_based'
+    if None in vals and len(parts)>1:
+        candidates=[normalize_amount(x) for x in re.findall(rf'[$€£₹]\s*({AMOUNT})',summary)]
+        if len(candidates)==3 and None not in candidates and abs(candidates[0]+candidates[1]-candidates[2])<=Decimal('.02') and all(a is None or a==b for a,b in zip(vals,candidates)):
+            vals=candidates; method='summary_arithmetic_fallback'
+    result=dict(invoice_number=number,invoice_date=date,seller_name=party(text,'seller|vendor'),client_name=party(text,'client|buyer'),net_amount=vals[0],tax_amount=vals[1],gross_amount=vals[2]); missing=[k for k,v in result.items() if v is None]; result.update(missing_fields=missing,extraction_status='incomplete' if missing else 'complete',financial_extraction_method=method); return result
+if __name__=='__main__':
+    p=argparse.ArgumentParser(); p.add_argument('--file',required=True); a=p.parse_args(); print(json.dumps(extract_invoice((OCR/a.file).read_text(encoding='utf-8')),default=str,indent=2))
